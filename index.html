@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101619" />
+  <title>Kielce ’94 — Everyday, Somewhere in Poland</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.161.0/build/three.module.js"}}</script>
+</head>
+<body>
+  <main id="game" aria-label="Kielce 1994 first-person game">
+    <canvas id="view"></canvas>
+    <div class="grain"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">K</span><div><b>KIELCE</b><small>POLSKA · 1994</small></div></div>
+      <div class="top-center"><span class="live-dot"></span><span id="weather">PAŹDZIERNIK · CHŁODNO</span></div>
+      <div class="clock"><span id="clock">16:24</span><small>ŚRODA, 12 PAŹDZIERNIKA</small></div>
+    </header>
+    <section class="location"><div class="eyebrow">JESTEŚ W MIEŚCIE</div><h1 id="location-name">Ulica Sienkiewicza</h1><p id="location-note">Późne popołudnie, gdzieś w centrum.</p></section>
+    <aside class="mission-card" id="mission-card">
+      <div class="card-label"><span class="tiny-star">✳</span> PLAN NA DZIŚ <span class="task-count" id="task-count">0 / 3</span></div>
+      <div id="task-list" class="task-list"></div>
+      <div class="divider"></div>
+      <div class="wallet"><span>PORTFEL</span><b id="money">12 000 zł</b></div>
+    </aside>
+    <div id="interaction" class="interaction hidden"><span class="keycap">E</span><span id="interaction-label">Wejdź do środka</span></div>
+    <div class="crosshair"><i></i><i></i></div>
+    <div id="dialogue" class="dialogue hidden" role="dialog" aria-modal="true">
+      <div class="dialogue-top"><span id="dialogue-category">SĄSIEDZKA ROZMOWA</span><button id="dialogue-close" aria-label="Zamknij">×</button></div>
+      <h2 id="dialogue-title">Dzień dobry!</h2><p id="dialogue-copy"></p><div id="dialogue-options" class="dialogue-options"></div>
+    </div>
+    <div id="toast" class="toast hidden"></div>
+    <div class="bottom-left"><span class="weather-icon">☁</span><div><b>8°</b><small>POGODNIE, ALE WIETRZNIE</small></div></div>
+    <div class="bottom-right"><span class="sound-bars"><i></i><i></i><i></i><i></i></span> MIASTO ŻYJE</div>
+    <div class="minimap-frame"><div class="map-title">CENTRUM <span>N</span></div><div id="minimap" class="minimap"><div class="map-road map-road-h"></div><div class="map-road map-road-v"></div><div class="map-road map-road-diag"></div><div class="map-dot player-dot"></div><div class="map-label label-p" title="Pałac Biskupów Krakowskich">P</div><div class="map-label label-m" title="Rynek">R</div><div class="map-label label-s" title="Sienkiewicza">S</div></div></div>
+    <div id="start-screen" class="start-screen">
+      <div class="start-noise"></div>
+      <div class="start-card"><div class="start-logo"><span>K.</span><small>WSPÓŁCZESNA HISTORIA<br>MAŁEGO DNIA</small></div>
+        <div class="start-date">KIELCE · JESIEŃ 1994</div><h1>Wszystko<br>po drodze.</h1><p>Chłodne popołudnie w centrum Kielc. Masz kilka spraw do załatwienia, trochę drobnych w kieszeni i cały dzień przed sobą.</p>
+        <button id="start-button" class="primary-button">WYJDŹ NA MIASTO <span>→</span></button>
+        <div class="start-footer">WASD / STRZAŁKI · ROZEJRZYJ SIĘ MYSZĄ · E — INTERAKCJA</div>
+      </div>
+      <div class="start-caption"><span>50°52′ N · 20°38′ E</span><span>WOJEWÓDZTWO KIELECKIE</span></div>
+    </div>
+    <div id="help-hint" class="help-hint hidden"><span>WASD</span> ruch <span>MYSZ</span> rozglądaj się <span>E</span> użyj <span>ESC</span> menu</div>
+    <div id="end-card" class="end-card hidden"><span class="end-icon">✳</span><div class="eyebrow">ŚRODA · 17:06</div><h2>Zdążyłeś<br>przed zamknięciem.</h2><p>Drobne sprawy, znajome ulice i powietrze pachnące październikiem. Tak wyglądał zwyczajny dzień w Kielcach.</p><button id="continue-button" class="primary-button">WRÓĆ NA ULICĘ <span>→</span></button></div>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
