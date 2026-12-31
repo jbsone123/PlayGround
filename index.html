@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#171c1d">
+  <title>Kielce '96 — A Life in the City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell">
+    <div id="world" aria-label="3D city of Kielce"></div>
+    <div class="world-wash"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">K<span>96</span></div><div><div class="brand-title">KIELCE <i>'96</i></div><div class="brand-sub">A LIFE IN THE CITY</div></div></div>
+      <div class="day-chip"><span class="sun-dot"></span><span>MONDAY, 16 SEPTEMBER</span><b id="clock">08:20</b></div>
+      <div class="top-right"><button id="sound-toggle" class="icon-button" aria-label="Toggle sound">♫</button><button id="help-toggle" class="icon-button" aria-label="How to play">?</button></div>
+    </header>
+    <section class="stats" aria-label="Player status">
+      <div class="wallet"><span class="stat-icon">ZŁ</span><div><small>IN YOUR POCKET</small><strong id="money">48 <em>zł</em></strong></div></div>
+      <div class="meter" data-meter="energy"><div class="meter-head"><span>ENERGY</span><b id="energy-val">82</b></div><div class="meter-track"><i id="energy-bar"></i></div></div>
+      <div class="meter" data-meter="mood"><div class="meter-head"><span>MOOD</span><b id="mood-val">68</b></div><div class="meter-track"><i id="mood-bar"></i></div></div>
+      <div class="meter" data-meter="hunger"><div class="meter-head"><span>HUNGER</span><b id="hunger-val">34</b></div><div class="meter-track"><i id="hunger-bar"></i></div></div>
+    </section>
+    <aside class="left-panel">
+      <div class="panel-heading"><div><span class="eyebrow">YOUR NEIGHBOURHOOD</span><h1>Places to go <span id="place-count">15</span></h1></div><button id="directory-toggle" class="text-button">DIRECTORY <span>↗</span></button></div>
+      <div class="location-readout"><span class="location-pin">⌖</span><div><small>YOU ARE NEAR</small><b id="current-location">Rynek · Old Town</b></div></div>
+      <div class="objective"><div class="objective-tag"><span class="pulse"></span> TODAY'S LITTLE PLAN</div><p id="objective-text">Pick up a few things for home.</p><div class="objective-progress"><i id="objective-progress"></i></div><small id="objective-hint">A quick stop at the corner shop</small></div>
+      <div class="nearby-wrap"><div class="list-title"><span>AROUND YOU</span><span id="nearby-count">03 PLACES</span></div><div id="nearby-list" class="nearby-list"></div></div>
+      <div class="panel-foot"><span class="weather-icon">☀</span><div><b>Clear skies</b><small>16°C · A nice day for a walk</small></div><span class="weather-stamp">KIELCE</span></div>
+    </aside>
+    <aside class="right-panel">
+      <div class="map-head"><span class="eyebrow">CITY GUIDE</span><button id="map-zoom" class="map-expand" aria-label="Toggle map">⤢</button></div>
+      <div class="mini-map" id="mini-map"><div class="map-grid"></div><div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div><div class="map-park"></div><div id="map-dots"></div><div class="map-you"><i></i></div><span class="map-label label-rynek">RYNEK</span><span class="map-label label-park">PARK</span><span class="map-label label-station">PKP</span></div>
+      <div class="map-legend"><i></i><span>YOU</span><i class="legend-place"></i><span>PLACES</span><span class="map-scale">200 m</span></div>
+      <div class="map-footer"><span>ŚRÓDMIEŚCIE</span><span class="compass">N <b>↑</b></span></div>
+    </aside>
+    <div class="bottom-bar">
+      <div class="controls-hint"><div class="keys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></div><span>TO WALK</span><span class="hint-divider"></span><kbd class="e-key">E</kbd><span>TO INTERACT</span></div>
+      <div id="action-prompt" class="action-prompt"><span class="prompt-icon">⌖</span><span id="prompt-label">Choose a place nearby to get started</span><button id="visit-button">VISIT PLACE <b>↗</b></button></div>
+      <div class="date-stamp"><span>MON</span><b>16</b><small>SEP '96</small></div>
+    </div>
+    <div class="mobile-controls" aria-label="Movement controls"><button data-move="forward">▲</button><div><button data-move="left">◀</button><button data-move="back">▼</button><button data-move="right">▶</button></div></div>
+    <div id="toast" class="toast" role="status"></div>
+    <section id="directory-modal" class="modal" aria-hidden="true"><div class="modal-card directory-card"><div class="modal-head"><div><span class="eyebrow">THE CITY IS YOURS</span><h2>Places in Kielce</h2></div><button class="close-button" data-close>×</button></div><p class="modal-intro">Every door leads somewhere. Pick a destination and we'll find our way there.</p><div id="directory-grid" class="directory-grid"></div></div></section>
+    <section id="interior-modal" class="modal" aria-hidden="true"><div class="modal-card interior-card"><div class="modal-head"><div><span class="eyebrow" id="interior-kicker">INSIDE</span><h2 id="interior-title">A place in Kielce</h2></div><button id="exit-building" class="exit-button">← BACK OUTSIDE</button></div><p class="modal-intro" id="interior-description"></p><div class="interior-content"><div id="activity-list" class="activity-list"></div><div class="room-note"><span class="room-icon">⌂</span><b>Take your time.</b><small>Life here moves at its own pace.</small></div></div></div></section>
+    <section id="help-modal" class="modal" aria-hidden="true"><div class="modal-card help-card"><div class="modal-head"><div><span class="eyebrow">A SMALL TOWN, A BIG LIFE</span><h2>Welcome to Kielce</h2></div><button class="close-button" data-close>×</button></div><p class="modal-intro">It's September 1996. You've got a little cash, a place to call home, and a whole city to explore.</p><div class="help-steps"><div><b>01</b><span><strong>Find your way</strong>Use WASD or the on-screen arrows. Tap a place in the directory to walk there.</span></div><div><b>02</b><span><strong>Step inside</strong>Get close to a doorway and press E, or tap VISIT PLACE.</span></div><div><b>03</b><span><strong>Live a little</strong>Study, work, eat, meet people. Watch your energy and money.</span></div></div><button class="primary-button" data-close>LET'S GO <span>→</span></button></div></section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
